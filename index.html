@@ -62,14 +62,57 @@
                 </article>
             </section>
 
-            <section class="budget-calculator-panel" aria-labelledby="calculator-title">
-                <div>
-                    <span class="eyebrow">JAVASCRIPT PRACTICE</span>
-                    <h2 id="calculator-title">Calculate your budget</h2>
-                    <p>Enter your monthly budget and expenses. SpendWise will calculate what remains.</p>
+            <section class="interactive-budget-panel" aria-labelledby="interactive-title">
+                <div class="section-heading">
+                    <div><span class="eyebrow">LIVE BUDGET TRACKER</span><h2 id="interactive-title">Your monthly budget</h2></div>
+                    <span class="health-indicator" id="budgetStatus" aria-live="polite">Set your budget</span>
                 </div>
-                <button class="calculator-button" id="runBudgetCalculation" type="button">Calculate my balance</button>
-                <p class="calculator-result" id="budgetCalculationResult" aria-live="polite">Your result will appear here after you calculate.</p>
+                <form id="monthlyBudgetForm" class="dashboard-budget-form">
+                    <label for="monthlyBudgetInput">Monthly budget (KSh)</label>
+                    <input id="monthlyBudgetInput" type="number" min="0" step="0.01" placeholder="e.g. 80000" required>
+                    <button type="submit" class="calculator-button">Save budget</button>
+                </form>
+                <p class="calculator-result" id="budgetCalculationResult" aria-live="polite">Set a monthly budget and add expenses to see your live balance.</p>
+            </section>
+
+            <section class="interactive-budget-panel" aria-labelledby="add-expense-title">
+                <div class="section-heading">
+                    <div><span class="eyebrow">RECORD A TRANSACTION</span><h2 id="add-expense-title">Add a new expense</h2></div>
+                </div>
+                <form id="dashboardExpenseForm" class="dashboard-expense-form">
+                    <label for="dashboardExpenseName">Expense name</label>
+                    <input id="dashboardExpenseName" type="text" maxlength="70" placeholder="e.g. Shopping" required>
+                    <label for="dashboardExpenseAmount">Amount (KSh)</label>
+                    <input id="dashboardExpenseAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 1500" required>
+                    <label for="dashboardExpenseCategory">Category</label>
+                    <select id="dashboardExpenseCategory" required>
+                        <option value="">Choose category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Savings">Savings</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <button type="submit" class="calculator-button">＋ Add expense</button>
+                </form>
+                <p id="expenseFormMessage" class="form-feedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="interactive-budget-panel" aria-labelledby="recent-expenses-title">
+                <div class="section-heading">
+                    <div><span class="eyebrow">YOUR RECORDS</span><h2 id="recent-expenses-title">Recent expenses</h2></div>
+                    <a href="table.html" class="text-link">All transactions →</a>
+                </div>
+                <div class="dashboard-expense-table-wrap">
+                    <table class="dashboard-expense-table">
+                        <thead><tr><th>Expense</th><th>Category</th><th>Date</th><th>Amount</th><th>Action</th></tr></thead>
+                        <tbody id="dashboardExpensesBody">
+                            <tr><td colspan="5">No expenses yet. Add your first expense above.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
             <section class="category-section">
