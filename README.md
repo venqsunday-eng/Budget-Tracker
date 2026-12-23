@@ -1,6 +1,6 @@
 # Budget Tracker — SpendWise Dashboard Shell
 
-A responsive personal finance dashboard built with HTML5 and CSS3. This project continues the existing Budget Tracker and uses realistic static financial information to demonstrate a modern dashboard layout.
+A responsive personal finance dashboard built with HTML5, CSS3 and JavaScript. This project continues the existing Budget Tracker and lets users manage a monthly budget and multiple expense records.
 
 ## Main dashboard (index.html)
 
@@ -11,7 +11,7 @@ The SpendWise dashboard shell contains:
 - **Six category cards:** Food & Groceries, Transport, Rent, Entertainment, Savings and Utilities. Each card shows a realistic KSh amount, allocation and progress indicator.
 - **Budget health and quick access:** a visual monthly status summary and links to existing project sections.
 
-The dashboard figures are static sample content for the layout assignment. They are not connected to live financial records.
+The dashboard summary, category breakdown and budget health are updated from the user's saved budget and expense records.
 
 ## CSS Grid and Flexbox
 
@@ -36,7 +36,7 @@ Use the browser's DevTools Device Toolbar to test the layout at mobile and table
 - **table.html — Transactions:** existing expense form, expense table and total.
 - **market.html — Market:** existing product and price management page.
 - **business.html — Business:** existing business summary and product information.
-- **script.js:** existing JavaScript for expense and product records, totals, image previews and browser local storage. The SpendWise dashboard shell itself uses static sample figures and does not add new functionality.
+- **script.js:** existing JavaScript for expense and product records, totals, image previews and browser local storage. The SpendWise dashboard now includes live budget and expense management alongside the existing project pages.
 
 ## How to run
 
@@ -59,10 +59,10 @@ I rebuilt the Home page as the SpendWise Dashboard Shell while keeping the exist
 
 ## Week 6 — JavaScript Foundation
 
-The SpendWise dashboard now includes an interactive budget calculator.
+The SpendWise dashboard now includes an interactive budget and expense tracker.
 
 ### What SpendWise does
-SpendWise is a personal budget tracker. The dashboard presents a monthly financial overview, spending categories and links to the existing Transactions, Market and Business pages. The Week 6 calculator accepts a monthly budget and total expenses, then calculates the remaining balance.
+SpendWise is a personal budget tracker. The dashboard presents a monthly financial overview, spending categories and links to the existing Transactions, Market and Business pages. Users can save a monthly budget, add and delete expense records, and see the remaining balance update automatically.
 
 ### JavaScript concepts implemented
 - **Variables:** `let` stores the monthly budget, total expenses and remaining balance. `const` stores DOM elements and references that are not reassigned.
@@ -80,7 +80,7 @@ SpendWise is a personal budget tracker. The dashboard presents a monthly financi
 5. Confirm that the console and dashboard show a remaining balance of **KSh 28,000**.
 6. Try invalid text, a negative number, and expenses greater than the budget to test validation and the overspending warning.
 
-The calculator is on the dashboard only, so the existing expense, market and business page scripts continue to run as before.
+The dashboard and Transactions page share the same expense records; the existing Market and Business page functionality is retained.
 
 
 ## Interactive SpendWise — Make SpendWise Interactive
@@ -127,3 +127,7 @@ JavaScript selects dashboard elements using `getElementById()` and `querySelecto
 6. Refresh the page and confirm that the budget and expense records remain.
 7. Add expenses whose total exceeds the budget and confirm that the dashboard displays the over-budget warning.
 8. Open `table.html` and confirm the same expense records appear in Transactions.
+
+
+### Live category breakdown and budget health
+The dashboard groups saved expense records by category and builds category cards dynamically. The budget health panel also updates its percentage, status and remaining amount whenever an expense is added or deleted.
