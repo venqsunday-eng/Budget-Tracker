@@ -55,3 +55,29 @@ I rebuilt the Home page as the SpendWise Dashboard Shell while keeping the exist
 - CSS3 (Grid, Flexbox, custom properties, media queries and transitions)
 - Google Fonts (Poppins and DM Sans)
 - Existing JavaScript and browser Local Storage for the other project pages
+
+
+## Week 6 — JavaScript Foundation
+
+The SpendWise dashboard now includes an interactive budget calculator.
+
+### What SpendWise does
+SpendWise is a personal budget tracker. The dashboard presents a monthly financial overview, spending categories and links to the existing Transactions, Market and Business pages. The Week 6 calculator accepts a monthly budget and total expenses, then calculates the remaining balance.
+
+### JavaScript concepts implemented
+- **Variables:** `let` stores the monthly budget, total expenses and remaining balance. `const` stores DOM elements and references that are not reassigned.
+- **Data types:** the calculator works with numeric values and text strings for labels and formatted results.
+- **User input:** JavaScript `prompt()` asks the user to enter a budget and total expenses. `Number()` converts the entered text into numbers, and validation rejects invalid or negative amounts.
+- **Calculations:** the remaining balance is calculated by subtracting total expenses from the monthly budget.
+- **Functions:** `calculateBalance()` performs the subtraction and can be reused. `formatCurrency()` formats amounts as Kenyan shillings.
+- **Events and output:** a button click starts the calculation. The labelled report is displayed in the browser console and on the dashboard. The three summary amounts are updated with the entered values.
+
+### How to test the JavaScript calculator
+1. Open `index.html` in a browser (or use VS Code Live Server).
+2. Open Developer Tools with **F12**, then select the **Console** tab.
+3. Click **Calculate my balance**.
+4. Enter a monthly budget, for example `40000`, then enter expenses, for example `12000`.
+5. Confirm that the console and dashboard show a remaining balance of **KSh 28,000**.
+6. Try invalid text, a negative number, and expenses greater than the budget to test validation and the overspending warning.
+
+The calculator is on the dashboard only, so the existing expense, market and business page scripts continue to run as before.
