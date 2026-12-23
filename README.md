@@ -81,3 +81,49 @@ SpendWise is a personal budget tracker. The dashboard presents a monthly financi
 6. Try invalid text, a negative number, and expenses greater than the budget to test validation and the overspending warning.
 
 The calculator is on the dashboard only, so the existing expense, market and business page scripts continue to run as before.
+
+
+## Interactive SpendWise — Make SpendWise Interactive
+
+This week's update turns the dashboard from a mostly static preview into an interactive budget tracker. Users can set a monthly budget, add multiple expense records, review them on the dashboard, and delete records. The existing Transactions, Market and Business pages are retained.
+
+### Improvements made
+- Added a monthly budget form and saved the budget in browser Local Storage.
+- Added an expense form with name, amount and category fields.
+- Added a live expense list on the dashboard with a delete action for each record.
+- Updated the monthly budget, total spent and remaining balance cards from the saved data.
+- Added clear budget feedback for within-budget, fully-used and over-budget situations.
+- Kept expense records in the shared `expenses` array and saved them in Local Storage so they remain after a page refresh.
+
+### How conditionals are used
+The dashboard uses `if / else if / else` statements to validate form entries and decide whether the user is within budget, has used the full budget, or has spent more than the available budget. Invalid or incomplete expense details are rejected with a helpful message.
+
+### How arrays store data
+Expense records are stored as objects inside the `expenses` array. Each object contains a description, amount, category and date. New records are added with `push()`, and deleted records are removed with `splice()`. The same array is shared with the existing Transactions page.
+
+### How loops process records
+A `for` loop calculates the total of all expense amounts. Another loop creates a table row for each stored expense record, so the page can display any number of expenses without writing separate code for each one.
+
+### How the DOM is updated
+JavaScript selects dashboard elements using `getElementById()` and `querySelectorAll()`. It updates the summary card text, budget status, feedback messages and expense table. Table rows and cells are created with `document.createElement()`; user-provided text is inserted with `textContent`.
+
+### How user interactions are handled
+- The monthly budget form listens for the `submit` event and saves the budget.
+- The expense form listens for the `submit` event, validates the fields, adds a record to the array and refreshes the dashboard.
+- The expense table uses a `click` event listener with event delegation to handle delete buttons, including buttons created dynamically.
+
+### Challenges and solutions
+- **Keeping records after refresh:** saved the expense array and monthly budget in Local Storage using `JSON.stringify()` and `JSON.parse()`.
+- **Updating dynamically-created delete buttons:** used event delegation on the expense table body instead of attaching a separate listener to every row.
+- **Avoiding incorrect totals:** used numeric conversion and validation before accepting amounts, then recalculated the total from the full array after each change.
+- **Keeping existing pages working:** reused the existing `expenses` array and retained the original transaction, market and business functionality.
+
+### How to test
+1. Open `index.html` in a browser or with VS Code Live Server.
+2. Enter a monthly budget (for example, `40000`) and click **Save budget**.
+3. Add an expense (for example, Lunch, `500`, Food). Add two or more expenses to test multiple records.
+4. Confirm that Total Spent and Remaining update and that the expense appears in Recent Expenses.
+5. Delete an expense and confirm that the totals update.
+6. Refresh the page and confirm that the budget and expense records remain.
+7. Add expenses whose total exceeds the budget and confirm that the dashboard displays the over-budget warning.
+8. Open `table.html` and confirm the same expense records appear in Transactions.
