@@ -1,41 +1,57 @@
-# Budget Tracker
+# Budget Tracker — SpendWise Dashboard Shell
 
-A multi-page Budget Tracker project built with HTML, CSS and JavaScript. This project helps users record expenses, manage products and view simple business information.
+A responsive personal finance dashboard built with HTML5 and CSS3. This project continues the existing Budget Tracker and uses realistic static financial information to demonstrate a modern dashboard layout.
 
-## Project pages
+## Main dashboard (index.html)
 
-- **index.html – Home:** The welcome page with a short introduction and navigation to the main sections.
-- **table.html – Budget Table:** Contains the Add Expense form, expense table and total expenses display. The existing JavaScript adds and deletes expenses and stores them in the browser's local storage.
-- **market.html – Market:** Allows users to add products, choose product images and view saved product details.
-- **business.html – Business:** Displays business summary cards and products saved in the Market section.
-- **style.css – Visual design:** Controls the colour palette, Google Fonts, spacing, cards, forms, tables, buttons and responsive layout.
-- **script.js – Functionality:** Handles expense records, product records, totals, image previews and browser local storage.
+The SpendWise dashboard shell contains:
+- **Sidebar navigation:** links to Overview, Transactions, Market and Business.
+- **Header:** dashboard title, short description, add-expense link and account profile.
+- **Monthly summary:** planned budget, total spent and remaining balance.
+- **Six category cards:** Food & Groceries, Transport, Rent, Entertainment, Savings and Utilities. Each card shows a realistic KSh amount, allocation and progress indicator.
+- **Budget health and quick access:** a visual monthly status summary and links to existing project sections.
 
-## Visual identity
+The dashboard figures are static sample content for the layout assignment. They are not connected to live financial records.
 
-The design uses a consistent, professional palette:
-- Deep charcoal green for the header, table headings and important panels.
-- Emerald green for primary buttons and accent details.
-- Soft grey-green for the page background and alternating table rows.
-- White for the main content cards.
+## CSS Grid and Flexbox
 
-Typography uses **Poppins** for headings and **DM Sans** for body text, loaded from Google Fonts.
+- **CSS Grid** creates the overall two-column page layout (sidebar and main content), the three summary cards, category card grid and lower dashboard panels.
+- **Flexbox** arranges the sidebar navigation, header actions, summary card details, category card content and quick links.
+- The dashboard does not use absolute positioning for its page layout.
 
-## How to run the project
+## Theme and typography
 
-1. Download or clone this repository.
+The :root selector defines reusable CSS custom properties for brand, accent, surface, background, text, muted text, borders and shadows. Poppins is used for headings and DM Sans for body text.
+
+A prefers-color-scheme: dark media query overrides only the root theme variables to provide a dark appearance when the visitor's device requests it.
+
+## Responsive layout and micro-interactions
+
+Below 768px, the dashboard becomes a single-column layout and the category cards stack vertically. Dashboard cards support keyboard focus and hover states with transform and box-shadow transitions lasting 200ms.
+
+Use the browser's DevTools Device Toolbar to test the layout at mobile and tablet widths.
+
+## Existing project sections
+
+- **table.html — Transactions:** existing expense form, expense table and total.
+- **market.html — Market:** existing product and price management page.
+- **business.html — Business:** existing business summary and product information.
+- **script.js:** existing JavaScript for expense and product records, totals, image previews and browser local storage. The SpendWise dashboard shell itself uses static sample figures and does not add new functionality.
+
+## How to run
+
+1. Clone or download this repository.
 2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in a browser, or use the VS Code Live Server extension.
-4. Select **Table** in the navigation to add and manage expenses.
+3. Open index.html in a browser, or use the VS Code Live Server extension.
+4. Use the sidebar links to visit the existing project sections.
 
-## What I built and what each part does
+## What I built
 
-I continued improving my existing Budget Tracker instead of creating a new project. I used HTML pages to organize the Home, Budget Table, Market and Business sections. I updated the CSS to use a consistent charcoal green, emerald and soft grey colour palette. I added Poppins for headings and DM Sans for body text to improve readability. I styled the expense form and tables with padding, borders, rounded corners, alternating row colours and consistent buttons. I also used margins, padding, borders and border-radius to separate the page into clear visual sections. The existing JavaScript continues to manage expense and product data in the browser.
+I rebuilt the Home page as the SpendWise Dashboard Shell while keeping the existing Budget Tracker pages and JavaScript functionality. I used CSS Grid for the main dashboard structure and Flexbox for arranging the content inside its sections. I created a reusable theme with CSS variables, added six realistic financial category cards, included responsive styling for screens below 768px, and added keyboard-focus and hover micro-interactions. I also added a dark theme using root variable overrides.
 
 ## Technologies
 
 - HTML5
-- CSS3
-- JavaScript
-- Google Fonts
-- Browser Local Storage
+- CSS3 (Grid, Flexbox, custom properties, media queries and transitions)
+- Google Fonts (Poppins and DM Sans)
+- Existing JavaScript and browser Local Storage for the other project pages
