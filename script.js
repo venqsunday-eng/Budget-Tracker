@@ -1039,3 +1039,68 @@ if (businessExpenses) {
 displayBusinessProducts();
 
 updateProductCount();
+
+/* ==================================================
+   SPENDWISE WEEK 6: JAVASCRIPT BUDGET FOUNDATION
+   Variables, data types, prompts, calculations and functions
+================================================== */
+
+function calculateBalance(budget, expensesTotal) {
+    return budget - expensesTotal;
+}
+
+function formatCurrency(amount) {
+    return "KSh " + amount.toLocaleString("en-KE", {
+        maximumFractionDigits: 2
+    });
+}
+
+const budgetCalculatorButton = document.getElementById("runBudgetCalculation");
+const budgetCalculationResult = document.getElementById("budgetCalculationResult");
+
+if (budgetCalculatorButton && budgetCalculationResult) {
+    budgetCalculatorButton.addEventListener("click", function () {
+        // Variables store the user's budgeting information.
+        let monthlyBudget = Number(prompt("Enter your monthly budget in KSh:"));
+        if (!Number.isFinite(monthlyBudget) || monthlyBudget < 0) {
+            alert("Please enter a valid budget amount (zero or more).");
+            return;
+        }
+
+        let totalExpenses = Number(prompt("Enter your total expenses in KSh:"));
+        if (!Number.isFinite(totalExpenses) || totalExpenses < 0) {
+            alert("Please enter a valid expense amount (zero or more).");
+            return;
+        }
+
+        // A reusable function performs the budget calculation.
+        let remainingBalance = calculateBalance(monthlyBudget, totalExpenses);
+
+        // Display clearly labelled results in the browser console.
+        console.clear();
+        console.log("SPENDWISE BUDGET REPORT");
+        console.log("-----------------------");
+        console.log("Monthly budget:", formatCurrency(monthlyBudget));
+        console.log("Total expenses:", formatCurrency(totalExpenses));
+        console.log("Remaining balance:", formatCurrency(remainingBalance));
+
+        // Show the result on the dashboard as well.
+        budgetCalculationResult.textContent =
+            "Monthly budget: " + formatCurrency(monthlyBudget) +
+            " | Total expenses: " + formatCurrency(totalExpenses) +
+            " | Remaining balance: " + formatCurrency(remainingBalance);
+
+        const summaryAmounts = document.querySelectorAll(".summary-amount");
+        if (summaryAmounts.length >= 3) {
+            summaryAmounts[0].textContent = formatCurrency(monthlyBudget);
+            summaryAmounts[1].textContent = formatCurrency(totalExpenses);
+            summaryAmounts[2].textContent = formatCurrency(remainingBalance);
+        }
+
+        if (remainingBalance < 0) {
+            console.warn("Warning: Your expenses are higher than your budget.");
+        } else {
+            console.log("Status: You are within your budget.");
+        }
+    });
+}
