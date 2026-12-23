@@ -1107,3 +1107,177 @@ if (budgetCalculatorButton && budgetCalculationResult) {
         }
     });
 }
+
+
+/* ==================================================
+   SPENDWISE INTERACTIVE DASHBOARD
+   Arrays, loops, decisions, DOM updates and events
+================================================== */
+(function () {
+    const budgetForm = document.getElementById("monthlyBudgetForm");
+    const budgetInput = document.getElementById("monthlyBudgetInput");
+    const expenseForm = document.getElementById("dashboardExpenseForm");
+    const expensesBody = document.getElementById("dashboardExpensesBody");
+    const result = document.getElementById("budgetCalculationResult");
+    const status = document.getElementById("budgetStatus");
+    const message = document.getElementById("expenseFormMessage");
+    const summaryAmounts = document.querySelectorAll(".summary-amount");
+
+    // Keep the budget between visits using browser storage.
+    let monthlyBudget = Number(localStorage.getItem("spendwiseMonthlyBudget")) || 0;
+    if (budgetInput && monthlyBudget > 0) budgetInput.value = monthlyBudget;
+
+    function money(value) {
+        return "KSh " + Number(value).toLocaleString("en-KE", { maximumFractionDigits: 2 });
+    }
+
+    // Loop through the expense array to calculate the total.
+    function getExpenseTotal() {
+        let total = 0;
+        for (let i = 0; i < expenses.length; i++) {
+            total += Number(expenses[i].amount) || 0;
+        }
+        return total;
+    }
+
+    // Use conditionals to explain the current budget situation.
+    function updateDashboard() {
+        const total = getExpenseTotal();
+        const remaining = monthlyBudget - total;
+
+        if (summaryAmounts.length >= 3) {
+            summaryAmounts[0].textContent = monthlyBudget > 0 ? money(monthlyBudget) : "Not set";
+            summaryAmounts[1].textContent = money(total);
+            summaryAmounts[2].textContent = monthlyBudget > 0 ? money(remaining) : "—";
+        }
+
+        if (result) {
+            if (monthlyBudget <= 0) {
+                result.textContent = "Please set your monthly budget to calculate your balance.";
+            } else if (remaining < 0) {
+                result.textContent = "You are over budget by " + money(Math.abs(remaining)) + ". Review your spending.";
+            } else if (remaining === 0) {
+                result.textContent = "You have used your full monthly budget.";
+            } else {
+                result.textContent = "You have " + money(remaining) + " remaining from " + money(monthlyBudget) + ".";
+            }
+        }
+
+        if (status) {
+            if (monthlyBudget <= 0) status.textContent = "Set your budget";
+            else if (remaining < 0) status.textContent = "Over budget";
+            else if (remaining === 0) status.textContent = "Budget used";
+            else status.textContent = "Within budget";
+        }
+
+        renderDashboardExpenses();
+    }
+
+    // Build each row safely and display every expense record from the array.
+    function renderDashboardExpenses() {
+        if (!expensesBody) return;
+        expensesBody.innerHTML = "";
+
+        if (expenses.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 5;
+            cell.textContent = "No expenses yet. Add your first expense above.";
+            row.appendChild(cell);
+            expensesBody.appendChild(row);
+            return;
+        }
+
+        for (let i = expenses.length - 1; i >= 0; i--) {
+            const expense = expenses[i];
+            const row = document.createElement("tr");
+            const nameCell = document.createElement("td");
+            const categoryCell = document.createElement("td");
+            const dateCell = document.createElement("td");
+            const amountCell = document.createElement("td");
+            const actionCell = document.createElement("td");
+            const deleteButton = document.createElement("button");
+
+            nameCell.textContent = expense.description;
+            categoryCell.textContent = expense.category;
+            dateCell.textContent = expense.date;
+            amountCell.textContent = money(expense.amount);
+            deleteButton.type = "button";
+            deleteButton.className = "delete-expense";
+            deleteButton.dataset.index = String(i);
+            deleteButton.textContent = "Delete";
+            actionCell.appendChild(deleteButton);
+            row.append(nameCell, categoryCell, dateCell, amountCell, actionCell);
+            expensesBody.appendChild(row);
+        }
+    }
+
+    if (budgetForm) {
+        budgetForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const value = Number(budgetInput.value);
+            if (!Number.isFinite(value) || value <= 0) {
+                result.textContent = "Enter a valid monthly budget greater than zero.";
+                return;
+            }
+            monthlyBudget = value;
+            localStorage.setItem("spendwiseMonthlyBudget", String(monthlyBudget));
+            updateDashboard();
+        });
+    }
+
+    if (expenseForm) {
+        expenseForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const description = document.getElementById("dashboardExpenseName").value.trim();
+            const amount = Number(document.getElementById("dashboardExpenseAmount").value);
+            const category = document.getElementById("dashboardExpenseCategory").value;
+
+            if (!description || !Number.isFinite(amount) || amount <= 0 || !category) {
+                message.textContent = "Please enter a name, a valid amount and choose a category.";
+                return;
+            }
+
+            const newExpense = {
+                description: description,
+                amount: amount,
+                category: category,
+                date: new Date().toLocaleDateString("en-KE")
+            };
+
+            expenses.push(newExpense);
+            try {
+                localStorage.setItem("budgetExpenses", JSON.stringify(expenses));
+            } catch (error) {
+                expenses.pop();
+                message.textContent = "Could not save this expense. Check your browser storage.";
+                console.error("Expense storage error:", error);
+                return;
+            }
+
+            expenseForm.reset();
+            message.textContent = "Expense added successfully.";
+            displayExpenses();
+            updateDashboard();
+        });
+    }
+
+    // Event delegation handles delete clicks for dynamically created rows.
+    if (expensesBody) {
+        expensesBody.addEventListener("click", function (event) {
+            const button = event.target.closest(".delete-expense");
+            if (!button) return;
+
+            const index = Number(button.dataset.index);
+            if (!Number.isInteger(index) || !expenses[index]) return;
+
+            expenses.splice(index, 1);
+            localStorage.setItem("budgetExpenses", JSON.stringify(expenses));
+            displayExpenses();
+            updateDashboard();
+            if (message) message.textContent = "Expense deleted.";
+        });
+    }
+
+    updateDashboard();
+})();
