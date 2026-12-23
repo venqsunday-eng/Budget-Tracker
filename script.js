@@ -1094,6 +1094,11 @@ if (budgetCalculatorButton && budgetCalculationResult) {
             " | Remaining balance: " + formatCurrency(remainingBalance);
 
         const summaryAmounts = document.querySelectorAll(".summary-amount");
+    const categoryBreakdown = document.getElementById("categoryBreakdown");
+    const healthIndicator = document.getElementById("healthIndicator");
+    const healthRingValue = document.getElementById("healthRingValue");
+    const budgetHealthTitle = document.getElementById("budgetHealthTitle");
+    const budgetHealthDescription = document.getElementById("budgetHealthDescription");
         if (summaryAmounts.length >= 3) {
             summaryAmounts[0].textContent = formatCurrency(monthlyBudget);
             summaryAmounts[1].textContent = formatCurrency(totalExpenses);
@@ -1170,7 +1175,63 @@ if (budgetCalculatorButton && budgetCalculationResult) {
             else status.textContent = "Within budget";
         }
 
+        if (healthIndicator) healthIndicator.textContent = monthlyBudget > 0 ? (remaining < 0 ? "Over budget" : "On track") : "Set budget";
+        if (healthRingValue) {
+            const percent = monthlyBudget > 0 ? Math.min(100, Math.round((total / monthlyBudget) * 100)) : 0;
+            healthRingValue.textContent = monthlyBudget > 0 ? percent + "%" : "—";
+        }
+        if (budgetHealthTitle) {
+            budgetHealthTitle.textContent = monthlyBudget <= 0 ? "Set your monthly budget" :
+                remaining < 0 ? "You have exceeded your budget" :
+                remaining === 0 ? "Your budget is fully used" : "You are within budget";
+        }
+        if (budgetHealthDescription) {
+            budgetHealthDescription.textContent = monthlyBudget > 0 ?
+                (remaining < 0 ? "You are over budget by " + money(Math.abs(remaining)) + "." :
+                money(remaining) + " remains from your monthly budget.") :
+                "Your spending progress will appear here after you set a budget.";
+        }
+
+        renderCategoryBreakdown();
         renderDashboardExpenses();
+    }
+
+    // Group records by category and build a live category breakdown.
+    function renderCategoryBreakdown() {
+        if (!categoryBreakdown) return;
+        categoryBreakdown.innerHTML = "";
+        const totalsByCategory = {};
+        for (let i = 0; i < expenses.length; i++) {
+            const category = expenses[i].category || "Other";
+            totalsByCategory[category] = (totalsByCategory[category] || 0) + (Number(expenses[i].amount) || 0);
+        }
+        const categories = Object.keys(totalsByCategory);
+        if (categories.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "empty-category-message";
+            empty.textContent = "Add expenses to see your category breakdown.";
+            categoryBreakdown.appendChild(empty);
+            return;
+        }
+        for (let i = 0; i < categories.length; i++) {
+            const category = categories[i];
+            const card = document.createElement("article");
+            const heading = document.createElement("h3");
+            const amount = document.createElement("strong");
+            const detail = document.createElement("p");
+            const track = document.createElement("div");
+            const fill = document.createElement("span");
+            const percent = monthlyBudget > 0 ? Math.min(100, (totalsByCategory[category] / monthlyBudget) * 100) : 0;
+            card.className = "category-card";
+            heading.textContent = category;
+            amount.textContent = money(totalsByCategory[category]);
+            detail.textContent = monthlyBudget > 0 ? Math.round(percent) + "% of total budget" : "Set a budget to see progress";
+            track.className = "progress-track";
+            fill.style.width = percent + "%";
+            track.appendChild(fill);
+            card.append(heading, amount, detail, track);
+            categoryBreakdown.appendChild(card);
+        }
     }
 
     // Build each row safely and display every expense record from the array.
