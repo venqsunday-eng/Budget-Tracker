@@ -1,82 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Budget Tracker</title>
-
+    <meta name="description" content="SpendWise personal finance dashboard shell.">
+    <title>SpendWise | Budget Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-
-    <header class="top-header">
-
-        <div class="logo-area">
-            <img src="logo.png" alt="Budget Tracker Logo">
-        </div>
-
-        <nav class="main-nav">
-
-            <a href="index.html" class="active">
-                🏠 Home
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" aria-label="Main navigation">
+            <a class="dashboard-brand" href="index.html">
+                <span class="brand-mark">S</span>
+                <span><strong>SpendWise</strong><small>PERSONAL FINANCE</small></span>
             </a>
-
-            <a href="table.html">
-                📊 Table
-            </a>
-
-            <a href="market.html">
-                🛒 Market
-            </a>
-
-            <a href="business.html">
-                💼 Business
-            </a>
-
-        </nav>
-
-    </header>
-
-
-    <main>
-
-        <section class="home-section">
-
-            <h2>Welcome to Budget Tracker</h2>
-
-            <p>
-                Manage your products, budget and business in one place.
-            </p>
-
-            <div class="home-cards">
-
-                <div class="home-card">
-                    <h3>📊 Budget</h3>
-                    <p>Track your expenses and budget.</p>
-                </div>
-
-                <div class="home-card">
-                    <h3>🛒 Market</h3>
-                    <p>Manage your products and prices.</p>
-                </div>
-
-                <div class="home-card">
-                    <h3>💼 Business</h3>
-                    <p>Monitor your business activities.</p>
-                </div>
-
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav class="sidebar-nav">
+                <a class="sidebar-link active" href="index.html"><span>▦</span> Overview</a>
+                <a class="sidebar-link" href="table.html"><span>↗</span> Transactions</a>
+                <a class="sidebar-link" href="market.html"><span>▤</span> Market</a>
+                <a class="sidebar-link" href="business.html"><span>▣</span> Business</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <span class="sidebar-label">YOUR FINANCES</span>
+                <p>Small steps today,<br>stronger finances tomorrow.</p>
+                <span class="sidebar-status"><i></i> Dashboard preview</span>
             </div>
+        </aside>
 
-        </section>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <span class="eyebrow">MONDAY, 23 DECEMBER 2026</span>
+                    <h1>Financial overview</h1>
+                    <p>Here is how your money is looking this month.</p>
+                </div>
+                <div class="header-actions">
+                    <a class="header-action" href="table.html">＋ Add expense</a>
+                    <div class="profile-chip"><span class="profile-avatar">VS</span><span><strong>My Account</strong><small>Personal budget</small></span></div>
+                </div>
+            </header>
 
-    </main>
+            <section class="dashboard-summary" aria-label="Monthly summary">
+                <article class="summary-card balance-card">
+                    <div class="summary-card-top"><span>MONTHLY BUDGET</span><span class="summary-icon">◈</span></div>
+                    <strong class="summary-amount">KSh 80,000</strong>
+                    <div class="summary-foot"><span>Budget planned</span><span class="summary-pill">December</span></div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-card-top"><span>TOTAL SPENT</span><span class="summary-icon">↗</span></div>
+                    <strong class="summary-amount">KSh 46,250</strong>
+                    <div class="summary-foot"><span>57.8% of budget used</span><span class="summary-trend">On track</span></div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-card-top"><span>REMAINING</span><span class="summary-icon">◷</span></div>
+                    <strong class="summary-amount">KSh 33,750</strong>
+                    <div class="summary-foot"><span>Available to spend</span><span class="summary-trend">42.2% left</span></div>
+                </article>
+            </section>
 
+            <section class="category-section">
+                <div class="section-heading">
+                    <div><span class="eyebrow">SPENDING BREAKDOWN</span><h2>Budget categories</h2></div>
+                    <a href="table.html" class="text-link">View transactions <span>→</span></a>
+                </div>
+                <div class="category-grid">
+                    <article class="category-card" tabindex="0"><div class="category-top"><span class="category-icon food-icon">🍲</span><span class="category-tag">ESSENTIAL</span></div><div class="category-info"><h3>Food & Groceries</h3><strong>KSh 12,500</strong><p>Monthly allocation: KSh 18,000</p></div><div class="progress-track"><span style="width:69%"></span></div><div class="category-foot"><span>69% used</span><span>KSh 5,500 left</span></div></article>
+                    <article class="category-card" tabindex="0"><div class="category-top"><span class="category-icon transport-icon">🚌</span><span class="category-tag">ESSENTIAL</span></div><div class="category-info"><h3>Transport</h3><strong>KSh 6,800</strong><p>Monthly allocation: KSh 10,000</p></div><div class="progress-track"><span style="width:68%"></span></div><div class="category-foot"><span>68% used</span><span>KSh 3,200 left</span></div></article>
+                    <article class="category-card" tabindex="0"><div class="category-top"><span class="category-icon rent-icon">🏠</span><span class="category-tag">ESSENTIAL</span></div><div class="category-info"><h3>Rent</h3><strong>KSh 15,000</strong><p>Monthly allocation: KSh 20,000</p></div><div class="progress-track"><span style="width:75%"></span></div><div class="category-foot"><span>75% used</span><span>KSh 5,000 left</span></div></article>
+                    <article class="category-card" tabindex="0"><div class="category-top"><span class="category-icon fun-icon">🎬</span><span class="category-tag">LIFESTYLE</span></div><div class="category-info"><h3>Entertainment</h3><strong>KSh 3,450</strong><p>Monthly allocation: KSh 7,000</p></div><div class="progress-track"><span style="width:49%"></span></div><div class="category-foot"><span>49% used</span><span>KSh 3,550 left</span></div></article>
+                    <article class="category-card" tabindex="0"><div class="category-top"><span class="category-icon save-icon">🌱</span><span class="category-tag">FUTURE</span></div><div class="category-info"><h3>Savings</h3><strong>KSh 5,000</strong><p>Monthly target: KSh 10,000</p></div><div class="progress-track"><span style="width:50%"></span></div><div class="category-foot"><span>50% saved</span><span>KSh 5,000 to go</span></div></article>
+                    <article class="category-card" tabindex="0"><div class="category-top"><span class="category-icon utility-icon">💡</span><span class="category-tag">ESSENTIAL</span></div><div class="category-info"><h3>Utilities</h3><strong>KSh 3,500</strong><p>Monthly allocation: KSh 5,000</p></div><div class="progress-track"><span style="width:70%"></span></div><div class="category-foot"><span>70% used</span><span>KSh 1,500 left</span></div></article>
+                </div>
+            </section>
 
+            <section class="dashboard-bottom">
+                <article class="insight-card"><div class="section-heading compact-heading"><div><span class="eyebrow">MONTHLY PLAN</span><h2>Budget health</h2></div><span class="health-indicator">Good</span></div><div class="health-row"><div class="health-ring"><span>58<small>%</small></span></div><div><strong>You are within budget</strong><p>You have KSh 33,750 remaining for the rest of the month.</p></div></div></article>
+                <article class="insight-card quick-links"><span class="eyebrow">QUICK ACCESS</span><h2>Manage your money</h2><a href="table.html"><span>＋</span><span><strong>Record an expense</strong><small>Add a new transaction</small></span><b>→</b></a><a href="market.html"><span>▤</span><span><strong>Manage market items</strong><small>Review products and prices</small></span><b>→</b></a><a href="business.html"><span>▣</span><span><strong>Business overview</strong><small>Review your business records</small></span><b>→</b></a></article>
+            </section>
+            <footer class="dashboard-footer">SpendWise Dashboard Shell <span>Static design preview · KSh</span></footer>
+        </main>
+    </div>
     <script src="script.js"></script>
-
 </body>
-
 </html>
