@@ -676,3 +676,97 @@ a:focus-visible {
     .budget-calculator-panel { align-items: stretch; flex-direction: column; }
     .calculator-button { width: 100%; }
 }
+
+
+/* SPENDWISE INTERACTIVE WEEK: live budget and expense records */
+.interactive-budget-panel {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+}
+.dashboard-budget-form,
+.dashboard-expense-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+    margin-top: 18px;
+}
+.dashboard-budget-form label,
+.dashboard-expense-form label {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+.dashboard-budget-form input,
+.dashboard-expense-form input,
+.dashboard-expense-form select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+.dashboard-budget-form .calculator-button,
+.dashboard-expense-form .calculator-button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.calculator-result {
+    margin-top: 16px;
+    font-weight: 700;
+}
+.form-feedback {
+    min-height: 24px;
+    margin-top: 10px;
+    color: var(--color-accent-dark);
+    font-size: 13px;
+}
+.dashboard-expense-table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+.dashboard-expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.dashboard-expense-table th,
+.dashboard-expense-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+}
+.dashboard-expense-table th {
+    color: var(--color-muted);
+    font-size: 11px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+.dashboard-expense-table tbody tr:hover {
+    background: var(--color-row);
+}
+#budgetStatus {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #e8f4ee;
+    color: var(--color-accent-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+@media (max-width: 650px) {
+    .dashboard-budget-form,
+    .dashboard-expense-form {
+        grid-template-columns: 1fr;
+    }
+    .interactive-budget-panel {
+        padding: 18px;
+    }
+}
