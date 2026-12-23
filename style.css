@@ -633,3 +633,46 @@ a:focus-visible {
     .dashboard-bottom { grid-template-columns: 1fr; }
     .dashboard-footer { flex-direction: column; }
 }
+
+
+/* WEEK 6: JAVASCRIPT BUDGET CALCULATOR */
+.budget-calculator-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 26px 0 34px;
+    padding: 22px 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: 15px;
+    box-shadow: var(--shadow-card);
+}
+.budget-calculator-panel h2 { margin: 5px 0; font-size: 19px; }
+.budget-calculator-panel p { font-size: 13px; }
+.calculator-button {
+    padding: 12px 18px;
+    color: #fff;
+    background: var(--color-accent);
+    border: 0;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 180ms ease, transform 180ms ease;
+}
+.calculator-button:hover { background: var(--color-accent-dark); transform: translateY(-2px); }
+.calculator-button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.budget-calculator-panel .calculator-result {
+    flex-basis: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+    .budget-calculator-panel { align-items: stretch; flex-direction: column; }
+    .calculator-button { width: 100%; }
+}
