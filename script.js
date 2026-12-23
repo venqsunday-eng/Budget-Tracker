@@ -1061,13 +1061,17 @@ const budgetCalculationResult = document.getElementById("budgetCalculationResult
 if (budgetCalculatorButton && budgetCalculationResult) {
     budgetCalculatorButton.addEventListener("click", function () {
         // Variables store the user's budgeting information.
-        let monthlyBudget = Number(prompt("Enter your monthly budget in KSh:"));
+        const budgetInput = prompt("Enter your monthly budget in KSh:");
+        if (budgetInput === null || budgetInput.trim() === "") return;
+        let monthlyBudget = Number(budgetInput);
         if (!Number.isFinite(monthlyBudget) || monthlyBudget < 0) {
             alert("Please enter a valid budget amount (zero or more).");
             return;
         }
 
-        let totalExpenses = Number(prompt("Enter your total expenses in KSh:"));
+        const expensesInput = prompt("Enter your total expenses in KSh:");
+        if (expensesInput === null || expensesInput.trim() === "") return;
+        let totalExpenses = Number(expensesInput);
         if (!Number.isFinite(totalExpenses) || totalExpenses < 0) {
             alert("Please enter a valid expense amount (zero or more).");
             return;
@@ -1077,7 +1081,6 @@ if (budgetCalculatorButton && budgetCalculationResult) {
         let remainingBalance = calculateBalance(monthlyBudget, totalExpenses);
 
         // Display clearly labelled results in the browser console.
-        console.clear();
         console.log("SPENDWISE BUDGET REPORT");
         console.log("-----------------------");
         console.log("Monthly budget:", formatCurrency(monthlyBudget));
