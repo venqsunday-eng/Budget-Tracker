@@ -942,3 +942,32 @@ a:focus-visible {
         min-width: 600px;
     }
 }
+
+/* FIX: Make Market form text clearly visible while typing. */
+.market-table #productName,
+.market-table #productPrice,
+.market-table #paymentNumber {
+    color: #26332f !important;
+    -webkit-text-fill-color: #26332f;
+    caret-color: #15966f;
+    background-color: #ffffff !important;
+    opacity: 1;
+}
+
+.market-table #productName::placeholder,
+.market-table #productPrice::placeholder,
+.market-table #paymentNumber::placeholder {
+    color: #71807a !important;
+    -webkit-text-fill-color: #71807a;
+    opacity: 1;
+}
+
+.market-table #productName:focus,
+.market-table #productPrice:focus,
+.market-table #paymentNumber:focus {
+    color: #26332f !important;
+    background-color: #ffffff !important;
+    border-color: #15966f;
+    outline: 2px solid rgba(21, 150, 111, .14);
+    outline-offset: 1px;
+}
