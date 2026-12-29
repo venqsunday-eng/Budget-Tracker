@@ -1050,3 +1050,33 @@ a:focus-visible {
         height: 115px;
     }
 }
+
+
+/* OVERVIEW FIX: keep typed text readable in all colour-scheme settings. */
+.dashboard-body .interactive-budget-panel input,
+.dashboard-body .interactive-budget-panel select,
+.dashboard-body .interactive-budget-panel textarea {
+    color: #26332f !important;
+    -webkit-text-fill-color: #26332f;
+    caret-color: #15966f;
+    background-color: #ffffff !important;
+    opacity: 1;
+}
+
+.dashboard-body .interactive-budget-panel input::placeholder,
+.dashboard-body .interactive-budget-panel textarea::placeholder {
+    color: #718079 !important;
+    -webkit-text-fill-color: #718079;
+    opacity: 1;
+}
+
+.dashboard-body .interactive-budget-panel input:focus,
+.dashboard-body .interactive-budget-panel select:focus,
+.dashboard-body .interactive-budget-panel textarea:focus {
+    color: #26332f !important;
+    -webkit-text-fill-color: #26332f;
+    background-color: #ffffff !important;
+    border-color: #15966f;
+    outline: 2px solid rgba(21, 150, 111, .14);
+    outline-offset: 1px;
+}
