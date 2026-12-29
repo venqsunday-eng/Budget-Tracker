@@ -131,3 +131,18 @@ JavaScript selects dashboard elements using `getElementById()` and `querySelecto
 
 ### Live category breakdown and budget health
 The dashboard groups saved expense records by category and builds category cards dynamically. The budget health panel also updates its percentage, status and remaining amount whenever an expense is added or deleted.
+
+## Public preview — GitHub Pages
+
+The current project can also be previewed through GitHub Pages:
+
+- **Home dashboard:** https://venqsunday-eng.github.io/Budget-Tracker/
+- **Transactions:** https://venqsunday-eng.github.io/Budget-Tracker/table.html
+- **Market:** https://venqsunday-eng.github.io/Budget-Tracker/market.html
+- **Business:** https://venqsunday-eng.github.io/Budget-Tracker/business.html
+
+The Market and Business pages use browser Local Storage. Add a product and select its image on the Market page, then open the Business page in the same browser to see the saved product card.
+
+## Netlify deployment status
+
+Netlify deployment is not yet completed. Netlify currently requests SMS phone verification before sign-in, and that verification step is not available at this time. No Netlify live URL is being claimed. The GitHub Pages links above are an alternative public preview and do not replace the assignment's Netlify deployment requirement.
