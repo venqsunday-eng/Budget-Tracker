@@ -971,3 +971,82 @@ a:focus-visible {
     outline: 2px solid rgba(21, 150, 111, .14);
     outline-offset: 1px;
 }
+
+
+/* MARKET: clearer product photo preview and saved product thumbnails. */
+.market-section {
+    overflow-x: auto;
+}
+
+.market-table .image-cell {
+    width: 190px;
+    min-width: 190px;
+}
+
+.market-table .image-upload {
+    width: 160px;
+    height: 145px;
+    padding: 8px;
+    background: #f2f7f4;
+    border: 2px dashed #8eaa9d;
+    border-radius: 14px;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.market-table .image-upload:hover {
+    background: #e8f3ed;
+    border-color: #15966f;
+}
+
+.market-table .image-upload img {
+    display: none;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 9px;
+}
+
+.market-table .image-upload span {
+    color: #52675d;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.market-table .market-product-image {
+    display: block;
+    width: 140px;
+    height: 125px;
+    margin: 0 auto;
+    padding: 7px;
+    object-fit: contain;
+    object-position: center;
+    background: #f2f7f4;
+    border: 1px solid #e0eae4;
+    border-radius: 12px;
+}
+
+.market-table .saved-product td {
+    padding-top: 13px;
+    padding-bottom: 13px;
+}
+
+@media (max-width: 700px) {
+    .market-table .image-cell {
+        width: 180px;
+        min-width: 180px;
+    }
+
+    .market-table .image-upload {
+        width: 145px;
+        height: 130px;
+    }
+
+    .market-table .market-product-image {
+        width: 125px;
+        height: 115px;
+    }
+}
